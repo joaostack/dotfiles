@@ -1,0 +1,11 @@
+# Private local overrides, backups and shell histories never belong in Git.
+*.local.zsh
+*.local.toml
+*.local.conf
+.env
+.env.*
+*.pem
+*.key
+.zsh_history
+.zsh_history.*
+backups/
