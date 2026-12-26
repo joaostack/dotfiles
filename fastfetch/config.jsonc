@@ -1,0 +1,146 @@
+// NEON HAZE 2049 | Original HUD; no network lookups or personal IDs.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "data",
+    "source": "$3╭──────────────────────────╮\n$3│  $2◈  N E O N  H A Z E  ◈  $3│\n$3│  $3S Y S T E M / 2 0 4 9   $3│\n$3│                          $3│\n$3│         $3░░▒▒▒▒░░         $3│\n$3│       $1░▒▓██████▓▒░       $3│\n$3│      $1▒▓██████████▓▒      $3│\n$3│      $1▓████████████▓      $3│\n$3│      $1▓████████████▓      $3│\n$3│      $1░▒▓████████▓▒░      $3│\n$3│         $3░░▒▒▒▒░░         $3│\n$3│    $2▄▆▄  ▄▄▄  ╥  ▄▄  ▄    $3│\n$3│    $2███  █▓█  ║  █▓  █    $3│\n$3│    $2█▓█  █▓█ ╔╩╗ █▓  █    $3│\n$3│   $2▄█▓█▄▄█▓█▄║▓║▄█▓▄▄█▄   $3│\n$3│   $2██▓█▓██▓██║▓║██▓██▓█   $3│\n$3│  $3══════════════════════  $3│\n$3│                          $3│\n$3│   $1◈  $2NOIR  $3//  $4ONLINE    $3│\n$3╰──────────────────────────╯",
+    "color": {
+      "1": "#ffb86c",
+      "2": "#77dde0",
+      "3": "#647186",
+      "4": "#db96cc"
+    },
+    "padding": {
+      "left": 1,
+      "right": 3,
+      "top": 0
+    }
+  },
+  "display": {
+    "separator": "  │  ",
+    "color": {
+      "keys": "#77dde0",
+      "separator": "#647186",
+      "output": "#e6ebf0"
+    },
+    "key": {
+      "width": 10
+    },
+    "bar": {
+      "width": 6,
+      "char": {
+        "elapsed": "■",
+        "total": "·"
+      }
+    },
+    "percent": {
+      "color": {
+        "green": "#77dde0",
+        "yellow": "#ffb86c",
+        "red": "#ef6b81"
+      },
+      "type": [
+        "num",
+        "bar"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "◈ 01 / SYSTEM ──────────────────────",
+      "outputColor": "#ffb86c"
+    },
+    {
+      "type": "os",
+      "key": "OS",
+      "keyColor": "#77dde0",
+      "format": "{name} {version-id} · {arch}"
+    },
+    {
+      "type": "kernel",
+      "key": "Kernel",
+      "keyColor": "#77dde0",
+      "format": "{release}"
+    },
+    {
+      "type": "packages",
+      "key": "Packages",
+      "keyColor": "#77dde0"
+    },
+    {
+      "type": "uptime",
+      "key": "Uptime",
+      "keyColor": "#77dde0"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "◈ 02 / SESSION ──────────────────────",
+      "outputColor": "#db96cc"
+    },
+    {
+      "type": "de",
+      "key": "Desktop",
+      "keyColor": "#db96cc"
+    },
+    {
+      "type": "wm",
+      "key": "Compositor",
+      "keyColor": "#db96cc",
+      "format": "{pretty-name} ({protocol-name})"
+    },
+    {
+      "type": "shell",
+      "key": "Shell",
+      "keyColor": "#db96cc"
+    },
+    {
+      "type": "terminal",
+      "key": "Terminal",
+      "keyColor": "#db96cc"
+    },
+    {
+      "type": "display",
+      "key": "Monitors",
+      "keyColor": "#db96cc",
+      "compactType": "original-with-refresh-rate"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "◈ 03 / HARDWARE ──────────────────────",
+      "outputColor": "#ffb86c"
+    },
+    {
+      "type": "cpu",
+      "key": "CPU",
+      "keyColor": "#ffb86c",
+      "format": "{name} ({cores-logical}T)"
+    },
+    {
+      "type": "gpu",
+      "key": "GPU",
+      "keyColor": "#ffb86c",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "RAM",
+      "keyColor": "#ffb86c",
+      "format": "{percentage-bar} {used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "Root disk",
+      "keyColor": "#ffb86c",
+      "folders": "/",
+      "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage})"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#38;2;255;184;108}● {#38;2;119;221;224}● {#38;2;219;150;204}● {#38;2;100;113;134}● {#38;2;230;235;240} NEON HAZE / 2049"
+    }
+  ]
+}

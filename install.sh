@@ -29,7 +29,7 @@ if (( EUID == 0 )); then
 fi
 
 packages=()
-for pair in zsh:zsh starship:starship tmux:tmux git:git fzf:fzf eza:eza bat:bat rg:ripgrep infocmp:ncurses; do
+for pair in zsh:zsh starship:starship tmux:tmux git:git fzf:fzf eza:eza bat:bat rg:ripgrep infocmp:ncurses fastfetch:fastfetch; do
   binary="${pair%%:*}"
   package="${pair#*:}"
   command -v "$binary" >/dev/null 2>&1 || packages+=("$package")
@@ -38,7 +38,7 @@ done
 if "$dry_run"; then
   printf 'Missing packages: %s\n' "${packages[*]:-none}"
   printf 'Oh My Zsh: %s\n' "$omz"
-  printf 'Would install:\n  %s\n  %s\n  %s\n' "$HOME/.zshrc" "$config_home/starship.toml" "$HOME/.tmux.conf"
+  printf 'Would install:\n  %s\n  %s\n  %s\n  %s\n' "$HOME/.zshrc" "$config_home/starship.toml" "$HOME/.tmux.conf" "$config_home/fastfetch/config.jsonc"
   printf 'Existing configurations would be backed up under %s/neon-haze-dotfiles/backups/\n' "$state_home"
   exit 0
 fi
@@ -75,11 +75,12 @@ if ! "$config_only"; then
   install_plugin zsh-syntax-highlighting https://github.com/zsh-users/zsh-syntax-highlighting.git 0.8.0
 fi
 
-for tool in zsh starship tmux; do
+for tool in zsh starship tmux fastfetch; do
   command -v "$tool" >/dev/null 2>&1 || { printf 'Missing required tool: %s\n' "$tool" >&2; exit 1; }
 done
 zsh -n "$root/zsh/.zshrc"
 STARSHIP_CONFIG="$root/starship/starship.toml" TERM=xterm-256color starship prompt --terminal-width 100 >/dev/null
+fastfetch --config "$root/fastfetch/config.jsonc" --pipe true >/dev/null
 
 # Use a private, unique backup directory; never copy its contents into Git.
 backup_parent="$state_home/neon-haze-dotfiles/backups"
@@ -114,5 +115,6 @@ install_file() {
 install_file "$root/zsh/.zshrc" "$HOME/.zshrc" zshrc
 install_file "$root/starship/starship.toml" "$config_home/starship.toml" starship.toml
 install_file "$root/tmux/.tmux.conf" "$HOME/.tmux.conf" tmux.conf
+install_file "$root/fastfetch/config.jsonc" "$config_home/fastfetch/config.jsonc" fastfetch.jsonc
 if [[ -n "$backup" ]]; then printf '\nBackup: %s\n' "$backup"; else printf '\nNo changes needed; no backup created.\n'; fi
 printf '%s\n' 'Open a new Zsh session. For a running tmux server, use Ctrl+B then r.'
